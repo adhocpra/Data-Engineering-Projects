@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: dim_provider
+    description: "Provider dimension with Type-2 history from the snapshot."
+    columns:
+      - name: provider_id
+        tests: [not_null]
+      - name: is_current
+        tests: [not_null]
+
+  - name: dim_payer
+    description: "Conformed payer dimension."
+    columns:
+      - name: payer_key
+        tests: [unique, not_null]
+      - name: payer_segment
+        tests:
+          - accepted_values:
+              values: ['Government', 'Commercial']
+
+  - name: dim_date
+    description: "Calendar dimension, 2024-01-01 to 2025-12-31."
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+
+  - name: fct_claims
+    description: >
+      Incremental claim fact, partitioned by service_date (month) and
+      clustered by provider_id + payer. require_partition_filter is on.
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+      - name: provider_key
+        tests:
+          - relationships:
+              to: ref('dim_provider')
+              field: provider_key
+      - name: payer_key
+        tests:
+          - relationships:
+              to: ref('dim_payer')
+              field: payer_key
+      - name: date_key
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: billed_amount
+        tests: [not_null]
+
+  - name: fct_encounters_daily
+    description: "Daily encounter/claim rollup for BI."
+    columns:
+      - name: service_date
+        tests: [not_null]
+      - name: encounters
+        tests: [not_null]

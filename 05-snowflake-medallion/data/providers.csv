@@ -1,0 +1,81 @@
+provider_id,provider_name,specialty,state,in_network
+P0001,Davis Primary Care Clinic,Oncology,NM,Y
+P0002,Miller Orthopedics Clinic,Cardiology,CO,Y
+P0003,Davis Physical Therapy Clinic,Primary Care,CO,Y
+P0004,Anderson Dermatology Clinic,Orthopedics,KS,Y
+P0005,Moore Dermatology Clinic,Dentistry,OK,Y
+P0006,Taylor Dentistry Clinic,Dentistry,KS,Y
+P0007,Brown Oncology Clinic,Physical Therapy,AZ,Y
+P0008,Patel Cardiology Clinic,Primary Care,CO,Y
+P0009,Sharma Physical Therapy Clinic,Oncology,OK,Y
+P0010,Walker Pediatrics Clinic,Orthopedics,NM,Y
+P0011,Moore Primary Care Clinic,Primary Care,KS,Y
+P0012,Kim Cardiology Clinic,Physical Therapy,NM,N
+P0013,Taylor Neurology Clinic,Dentistry,TX,Y
+P0014,Moore Orthopedics Clinic,Orthopedics,AR,Y
+P0015,White Dermatology Clinic,Orthopedics,NM,Y
+P0016,Lee Orthopedics Clinic,Neurology,AZ,Y
+P0017,Wilson Orthopedics Clinic,Orthopedics,OK,N
+P0018,Lee Neurology Clinic,Dentistry,OK,Y
+P0019,Moore Dentistry Clinic,Pediatrics,TX,N
+P0020,Kim Dermatology Clinic,Cardiology,CO,Y
+P0021,Moore Orthopedics Clinic,Cardiology,NM,Y
+P0022,Davis Pediatrics Clinic,Pediatrics,TX,Y
+P0023,Garcia Primary Care Clinic,Primary Care,AR,Y
+P0024,Thomas Orthopedics Clinic,Neurology,MO,N
+P0025,Taylor Physical Therapy Clinic,Neurology,TX,Y
+P0026,Lee Pediatrics Clinic,Orthopedics,MO,Y
+P0027,Patel Radiology Clinic,Primary Care,NM,Y
+P0028,Garcia Cardiology Clinic,Dermatology,KS,N
+P0029,Nguyen Cardiology Clinic,Physical Therapy,TX,Y
+P0030,Walker Oncology Clinic,Primary Care,AR,N
+P0031,Nguyen Dentistry Clinic,Neurology,KS,Y
+P0032,Moore Pediatrics Clinic,Pediatrics,AR,Y
+P0033,Martin Radiology Clinic,Radiology,AZ,Y
+P0034,Patel Neurology Clinic,Dentistry,MO,Y
+P0035,Taylor Primary Care Clinic,Neurology,TX,Y
+P0036,Walker Oncology Clinic,Pediatrics,TX,Y
+P0037,Nguyen Radiology Clinic,Cardiology,MO,Y
+P0038,Wilson Neurology Clinic,Oncology,MO,N
+P0039,Davis Cardiology Clinic,Physical Therapy,AR,Y
+P0040,Anderson Dermatology Clinic,Orthopedics,MO,Y
+P0041,Jackson Oncology Clinic,Radiology,CO,Y
+P0042,Lee Primary Care Clinic,Orthopedics,TX,Y
+P0043,Taylor Physical Therapy Clinic,Neurology,CO,Y
+P0044,Anderson Physical Therapy Clinic,Neurology,MO,Y
+P0045,Miller Oncology Clinic,Radiology,TX,Y
+P0046,Patel Physical Therapy Clinic,Dentistry,KS,Y
+P0047,Jackson Orthopedics Clinic,Orthopedics,CO,Y
+P0048,Kim Primary Care Clinic,Neurology,TX,N
+P0049,Thomas Pediatrics Clinic,Orthopedics,AZ,Y
+P0050,Johnson Cardiology Clinic,Neurology,AR,Y
+P0051,Davis Physical Therapy Clinic,Oncology,OK,Y
+P0052,Walker Dentistry Clinic,Physical Therapy,AR,Y
+P0053,Kim Orthopedics Clinic,Dentistry,TX,N
+P0054,Lee Cardiology Clinic,Radiology,NM,N
+P0055,Davis Neurology Clinic,Oncology,MO,Y
+P0056,Davis Neurology Clinic,Orthopedics,AR,Y
+P0057,Moore Pediatrics Clinic,Primary Care,MO,N
+P0058,Taylor Primary Care Clinic,Dermatology,AZ,Y
+P0059,White Cardiology Clinic,Pediatrics,KS,Y
+P0060,Jackson Dermatology Clinic,Radiology,AR,Y
+P0061,Johnson Pediatrics Clinic,Oncology,CO,N
+P0062,Thomas Oncology Clinic,Physical Therapy,NM,Y
+P0063,Harris Orthopedics Clinic,Cardiology,AZ,Y
+P0064,Anderson Orthopedics Clinic,Physical Therapy,OK,Y
+P0065,Brown Primary Care Clinic,Pediatrics,OK,Y
+P0066,Taylor Pediatrics Clinic,Radiology,NM,Y
+P0067,Harris Neurology Clinic,Cardiology,OK,Y
+P0068,White Dentistry Clinic,Oncology,KS,N
+P0069,White Dentistry Clinic,Physical Therapy,NM,Y
+P0070,Davis Cardiology Clinic,Radiology,OK,Y
+P0071,Nguyen Dentistry Clinic,Pediatrics,CO,Y
+P0072,Brown Radiology Clinic,Neurology,OK,N
+P0073,Sharma Oncology Clinic,Orthopedics,KS,Y
+P0074,Sharma Pediatrics Clinic,Radiology,AZ,Y
+P0075,Davis Neurology Clinic,Neurology,NM,Y
+P0076,Brown Oncology Clinic,Radiology,AR,Y
+P0077,Sharma Physical Therapy Clinic,Dermatology,AZ,Y
+P0078,Garcia Oncology Clinic,Cardiology,NM,N
+P0079,Moore Radiology Clinic,Radiology,AZ,Y
+P0080,Harris Pediatrics Clinic,Primary Care,AR,Y

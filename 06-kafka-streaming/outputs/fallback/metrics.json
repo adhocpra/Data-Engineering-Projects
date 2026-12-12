@@ -1,0 +1,46 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "all_duplicates_dropped": true,
+    "bronze_equals_raw_deliveries": true,
+    "dlq_equals_planted_malformed": true,
+    "gold_excludes_beyond_watermark": true,
+    "schema_v2_present_in_silver": true,
+    "silver_event_ids_unique": true,
+    "silver_plus_dlq_plus_dupes_equals_raw": true
+  },
+  "dlq_by_reason": {
+    "INVALID_EVENT_TIMESTAMP": 3,
+    "INVALID_JSON": 3,
+    "MISSING_CLAIM_ID": 3,
+    "MISSING_EVENT_ID": 3,
+    "NEGATIVE_AMOUNT": 3,
+    "UNKNOWN_EVENT_TYPE": 3
+  },
+  "duplicates_dropped_total": 25,
+  "final_watermark": "2026-12-11T10:19:52+00:00",
+  "generated_at": "2026-12-12T00:12:51.137941+00:00",
+  "gold_rows": 13,
+  "gold_total_events": 562,
+  "ground_truth_planted": {
+    "planted_duplicates": 25,
+    "planted_late_beyond_watermark": 25,
+    "planted_late_within_watermark": 36,
+    "planted_malformed": 18,
+    "raw_deliveries": 625,
+    "schema_v1_events": 295,
+    "schema_v2_events": 287
+  },
+  "mode": "pure-python fallback (no Kafka/Spark/Docker)",
+  "processor_stats": {
+    "dedup_state_entries_pruned": 526,
+    "dlq_routed": 18,
+    "duplicates_dropped_stateful": 25,
+    "late_beyond_watermark_kept_in_silver": 20,
+    "raw_deliveries": 625,
+    "schema_v1_silver_rows": 295,
+    "schema_v2_silver_rows": 287,
+    "silver_rows": 582
+  },
+  "watermark_delay_minutes": 10
+}

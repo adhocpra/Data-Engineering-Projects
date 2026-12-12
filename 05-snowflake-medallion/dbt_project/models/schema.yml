@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: stg_members
+    description: "Silver: one typed row per member."
+    columns:
+      - name: member_id
+        tests:
+          - unique
+          - not_null
+      - name: plan_type
+        tests:
+          - accepted_values:
+              values: ['PPO', 'HMO', 'EPO', 'HDHP']
+
+  - name: stg_providers
+    description: "Silver: one typed row per provider."
+    columns:
+      - name: provider_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_claims
+    description: "Silver: deduplicated claims with validity flags. Invalid rows are flagged, not dropped."
+    columns:
+      - name: claim_id
+        tests:
+          - unique
+          - not_null
+      - name: claim_status
+        tests:
+          - accepted_values:
+              values: ['PAID', 'PENDING', 'DENIED']
+
+  - name: stg_claim_events
+    description: "Silver: claim lifecycle events flattened from VARIANT."
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: event_type
+        tests:
+          - accepted_values:
+              values: ['SUBMITTED', 'ADJUDICATED', 'PAID', 'DENIED', 'APPEALED']
+
+  - name: dim_member
+    description: "Gold: member dimension with age band."
+    columns:
+      - name: member_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_provider
+    description: "Gold: provider dimension."
+    columns:
+      - name: provider_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_claims
+    description: "Gold: valid claims fact, clustered by service month."
+    columns:
+      - name: claim_id
+        tests:
+          - unique
+          - not_null
+      - name: member_id
+        tests:
+          - relationships:
+              to: ref('dim_member')
+              field: member_id
+      - name: provider_id
+        tests:
+          - relationships:
+              to: ref('dim_provider')
+              field: provider_id
+      - name: paid_amount
+        tests:
+          - not_null

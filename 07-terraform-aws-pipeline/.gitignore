@@ -1,0 +1,21 @@
+# Terraform state and local working files — never commit state.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+*.tfvars
+!terraform.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Local tooling
+__pycache__/
+*.pyc
+.DS_Store

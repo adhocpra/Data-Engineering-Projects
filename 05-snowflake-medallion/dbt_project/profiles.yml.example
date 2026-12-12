@@ -1,0 +1,18 @@
+# Copy this file to ~/.dbt/profiles.yml (or set DBT_PROFILES_DIR to this
+# folder after renaming to profiles.yml) and fill in your trial values.
+# Never commit real credentials — this example file is safe to share.
+
+healthcare_claims:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "<your_account_locator>"   # e.g. ab12345.us-east-1
+      user: "<your_username>"
+      password: "<your_password>"
+      role: DEVELOPER_ROLE
+      warehouse: HEALTHCARE_WH
+      database: HEALTHCARE_DB
+      schema: STAGING
+      threads: 4
+      client_session_keep_alive: false

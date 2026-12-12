@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_claims
+    description: "Deduped, typed claims. One row per claim_id (latest ingested_at wins)."
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+      - name: encounter_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_encounters')
+              field: encounter_id
+      - name: provider_id
+        tests:
+          - relationships:
+              to: ref('stg_providers')
+              field: provider_id
+      - name: claim_status
+        tests:
+          - accepted_values:
+              values: ['paid', 'denied', 'pending', 'adjusted']
+      - name: service_date
+        tests: [not_null]
+
+  - name: stg_encounters
+    description: "Deduped, typed encounters. One row per encounter_id."
+    columns:
+      - name: encounter_id
+        tests: [unique, not_null]
+      - name: provider_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_providers')
+              field: provider_id
+      - name: encounter_type
+        tests:
+          - accepted_values:
+              values: ['inpatient', 'outpatient', 'emergency', 'telehealth', 'lab']
+
+  - name: stg_providers
+    description: "Current-state provider directory."
+    columns:
+      - name: provider_id
+        tests: [unique, not_null]
+      - name: specialty
+        tests: [not_null]

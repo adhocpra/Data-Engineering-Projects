@@ -1,0 +1,9 @@
+data/*.csv
+data/*.jsonl
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+profiles.yml
+*.json
+__pycache__/
+.venv/

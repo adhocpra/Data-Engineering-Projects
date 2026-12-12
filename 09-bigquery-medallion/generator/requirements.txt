@@ -1,0 +1,3 @@
+# Generator uses the Python standard library only — nothing to install.
+# dbt is installed separately (see RUNBOOK.md):
+#   pip install dbt-bigquery

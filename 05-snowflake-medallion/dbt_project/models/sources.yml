@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: raw
+    database: HEALTHCARE_DB
+    schema: RAW
+    description: "Bronze layer: files landed as-is via COPY INTO. No transformations."
+    tables:
+      - name: raw_members
+        description: "Member enrollment file as landed."
+      - name: raw_providers
+        description: "Provider directory file as landed."
+      - name: raw_claims
+        description: "Claims file as landed (contains intentional quality defects)."
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 72, period: hour}
+      - name: raw_claim_events
+        description: "Semi-structured claim lifecycle events (VARIANT)."
+        loaded_at_field: _loaded_at

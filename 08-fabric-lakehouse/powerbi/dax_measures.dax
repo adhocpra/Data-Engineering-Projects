@@ -1,0 +1,38 @@
+// DAX measures — Healthcare Medallion semantic model (Direct Lake)
+// Author: Pravat Adhikari (GitHub: adhocpra)
+// Paste each measure into the semantic model (Modelling > New measure)
+// on table gold_fact_claims unless noted. Full spec: docs/power-bi-semantic-model.md
+
+// 1) Total Paid Amount
+Total Paid Amount =
+SUM ( gold_fact_claims[paid_amount] )
+
+// 2) Total Billed Amount
+Total Billed Amount =
+SUM ( gold_fact_claims[billed_amount] )
+
+// 3) Claim Count
+Claim Count =
+COUNTROWS ( gold_fact_claims )
+
+// 4) Denial Rate
+Denial Rate =
+DIVIDE (
+    CALCULATE ( [Claim Count], gold_fact_claims[claim_status] = "Denied" ),
+    [Claim Count]
+)
+
+// 5) Paid-to-Billed Ratio
+Paid-to-Billed Ratio =
+DIVIDE ( [Total Paid Amount], [Total Billed Amount] )
+
+// 6) Avg Paid per Encounter
+Avg Paid per Encounter =
+DIVIDE (
+    [Total Paid Amount],
+    DISTINCTCOUNT ( gold_fact_claims[encounter_id] )
+)
+
+// Optional 7) Denied Claim Count (useful for cards/tooltips)
+Denied Claim Count =
+CALCULATE ( [Claim Count], gold_fact_claims[claim_status] = "Denied" )

@@ -1,0 +1,6 @@
+# Full Kafka + Spark path (requires Java 17 and Docker for Kafka).
+# The pure-Python fallback demo (src/fallback_demo.py) needs none of this —
+# it runs on the standard library alone.
+pyspark==3.5.3
+delta-spark==3.2.0
+kafka-python==2.0.2

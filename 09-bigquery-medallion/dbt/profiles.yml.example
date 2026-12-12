@@ -1,0 +1,19 @@
+# Copy to ~/.dbt/profiles.yml  (or ./profiles.yml and pass --profiles-dir .)
+# Replace YOUR_GCP_PROJECT_ID with your sandbox project id.
+# Auth: run `gcloud auth application-default login` first (see RUNBOOK.md).
+bigquery_medallion:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth            # uses Application Default Credentials from gcloud
+      project: YOUR_GCP_PROJECT_ID
+      dataset: staging         # default dataset; models override via +schema
+      location: US             # keep every dataset in the same location
+      threads: 4
+      timeout_seconds: 300
+      priority: interactive
+      # Cost guardrail: refuse any single query that would scan more than ~1 GB.
+      # BigQuery on-demand bills by bytes scanned; this caps accidental full scans.
+      maximum_bytes_billed: 1000000000
+      job_retries: 1

@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Raw landing tables loaded from local files with the bq CLI
+      (see scripts/02_load_raw.sh). One table per source extract,
+      loaded as-is; all cleaning happens in staging models.
+    database: "{{ env_var('GCP_PROJECT') }}"
+    schema: raw
+    loader: "bq load (scripts/02_load_raw.sh)"
+    freshness:
+      warn_after: {count: 2, period: day}
+      error_after: {count: 7, period: day}
+    tables:
+      - name: raw_claims
+        loaded_at_field: ingested_at
+        description: Claim lines from claims.jsonl (includes deliberate duplicates).
+        columns:
+          - name: claim_id
+            description: Claim identifier; not unique in raw (re-deliveries exist).
+          - name: ingested_at
+            description: When this copy of the row landed; dedup keeps the latest.
+      - name: raw_encounters
+        loaded_at_field: ingested_at
+        description: Encounter headers from encounters.csv.
+      - name: raw_providers
+        loaded_at_field: updated_at
+        description: Provider directory from providers.csv; slowly changing.

@@ -1,0 +1,31 @@
+name: 'bigquery_medallion'
+version: '1.0.0'
+config-version: 2
+
+profile: 'bigquery_medallion'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  bigquery_medallion:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: marts
+
+snapshots:
+  bigquery_medallion:
+    +target_schema: snapshots
+
+tests:
+  bigquery_medallion:
+    +severity: error

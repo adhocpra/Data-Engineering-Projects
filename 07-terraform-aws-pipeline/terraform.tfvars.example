@@ -1,0 +1,22 @@
+# Copy to terraform.tfvars (which is git-ignored) and fill in your values.
+# Never commit terraform.tfvars or the Redshift password.
+
+project_name = "aws-data-pipeline"
+environment  = "dev"
+aws_region   = "us-east-1"
+owner        = "Pravat Adhikari"
+
+redshift_db_name        = "analytics"
+redshift_admin_username = "admin"
+# Prefer the environment variable instead of writing the password here:
+#   export TF_VAR_redshift_admin_password="..."
+# redshift_admin_password = "ChangeMe-Example-123"
+
+redshift_base_capacity = 8
+
+enable_schedule     = false
+schedule_expression = "rate(1 day)"
+
+glue_worker_type       = "G.1X"
+glue_number_of_workers = 2
+log_retention_days     = 14

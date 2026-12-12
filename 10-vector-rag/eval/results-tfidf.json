@@ -1,0 +1,147 @@
+{
+  "n_questions": 23,
+  "recall_at_1": 0.9565,
+  "recall_at_3": 1.0,
+  "recall_at_5": 1.0,
+  "mrr": 0.9783,
+  "rows": [
+    {
+      "question": "What are the bronze silver and gold layers in a lakehouse?",
+      "expected": "01-medallion-architecture",
+      "rank": 1,
+      "top1": "01-medallion-architecture"
+    },
+    {
+      "question": "Why should consumers never read the bronze layer directly?",
+      "expected": "01-medallion-architecture",
+      "rank": 1,
+      "top1": "01-medallion-architecture"
+    },
+    {
+      "question": "How does Delta Lake time travel and the transaction log work?",
+      "expected": "02-delta-lake",
+      "rank": 1,
+      "top1": "02-delta-lake"
+    },
+    {
+      "question": "How do I upsert records with MERGE INTO for change data capture?",
+      "expected": "02-delta-lake",
+      "rank": 1,
+      "top1": "02-delta-lake"
+    },
+    {
+      "question": "Why are Python UDFs slow in PySpark and what should I use instead?",
+      "expected": "03-apache-spark-pyspark",
+      "rank": 1,
+      "top1": "03-apache-spark-pyspark"
+    },
+    {
+      "question": "How do I fix skewed joins and shuffle spill in Spark?",
+      "expected": "03-apache-spark-pyspark",
+      "rank": 1,
+      "top1": "03-apache-spark-pyspark"
+    },
+    {
+      "question": "How do backfills work in Airflow using the logical date?",
+      "expected": "04-apache-airflow",
+      "rank": 1,
+      "top1": "04-apache-airflow"
+    },
+    {
+      "question": "Why should Airflow tasks be idempotent and use retries with backoff?",
+      "expected": "04-apache-airflow",
+      "rank": 1,
+      "top1": "04-apache-airflow"
+    },
+    {
+      "question": "What is the difference between staging models and marts in dbt?",
+      "expected": "05-dbt",
+      "rank": 1,
+      "top1": "05-dbt"
+    },
+    {
+      "question": "How do incremental models in dbt handle late-arriving data?",
+      "expected": "05-dbt",
+      "rank": 1,
+      "top1": "05-dbt"
+    },
+    {
+      "question": "What does shift-left data quality validation at ingestion mean?",
+      "expected": "06-data-quality",
+      "rank": 1,
+      "top1": "06-data-quality"
+    },
+    {
+      "question": "Why quarantine failed records instead of dropping them?",
+      "expected": "06-data-quality",
+      "rank": 1,
+      "top1": "06-data-quality"
+    },
+    {
+      "question": "What is the difference between Type 1 and Type 2 slowly changing dimensions?",
+      "expected": "07-data-modeling",
+      "rank": 1,
+      "top1": "07-data-modeling"
+    },
+    {
+      "question": "Why must I declare the grain of a fact table before writing SQL?",
+      "expected": "07-data-modeling",
+      "rank": 1,
+      "top1": "07-data-modeling"
+    },
+    {
+      "question": "How do I deduplicate rows with ROW_NUMBER window functions?",
+      "expected": "08-sql-optimization",
+      "rank": 1,
+      "top1": "08-sql-optimization"
+    },
+    {
+      "question": "What is at-least-once delivery in Kafka and why must consumers be idempotent?",
+      "expected": "09-streaming-kafka",
+      "rank": 1,
+      "top1": "09-streaming-kafka"
+    },
+    {
+      "question": "How do I reduce cost in a cloud data warehouse with clustering and auto-suspend?",
+      "expected": "10-cloud-data-warehouses",
+      "rank": 1,
+      "top1": "10-cloud-data-warehouses"
+    },
+    {
+      "question": "When should I choose ELT over ETL for a modern pipeline?",
+      "expected": "11-elt-vs-etl",
+      "rank": 1,
+      "top1": "11-elt-vs-etl"
+    },
+    {
+      "question": "What should CI test for a data pipeline before merge?",
+      "expected": "12-ci-cd-for-data",
+      "rank": 1,
+      "top1": "12-ci-cd-for-data"
+    },
+    {
+      "question": "How do I make a pipeline idempotent so reruns do not create duplicates?",
+      "expected": "13-orchestration-idempotency",
+      "rank": 2,
+      "top1": "03-apache-spark-pyspark"
+    },
+    {
+      "question": "What is column-level lineage and why does Unity Catalog matter for governance?",
+      "expected": "14-data-contracts-governance",
+      "rank": 1,
+      "top1": "14-data-contracts-governance"
+    },
+    {
+      "question": "How does retrieval-augmented generation ground answers in retrieved chunks?",
+      "expected": "15-vector-search-rag",
+      "rank": 1,
+      "top1": "15-vector-search-rag"
+    },
+    {
+      "question": "How do I evaluate retrieval quality with recall at k and MRR?",
+      "expected": "15-vector-search-rag",
+      "rank": 1,
+      "top1": "15-vector-search-rag"
+    }
+  ]
+}

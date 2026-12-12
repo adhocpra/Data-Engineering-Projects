@@ -1,0 +1,5 @@
+# No external dbt packages are required for this project.
+# Keeping the dependency list empty makes `dbt deps` a no-op and the build
+# reproducible on a free-tier sandbox. (dbt_utils could be added later for
+# surrogate keys; BigQuery's FARM_FINGERPRINT covers that need here.)
+packages: []

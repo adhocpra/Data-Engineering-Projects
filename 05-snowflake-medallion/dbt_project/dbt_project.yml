@@ -1,0 +1,20 @@
+name: 'healthcare_claims'
+version: '1.0.0'
+config-version: 2
+
+profile: 'healthcare_claims'
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  healthcare_claims:
+    staging:
+      +schema: STAGING
+      +materialized: view
+    curated:
+      +schema: CURATED
+      +materialized: table

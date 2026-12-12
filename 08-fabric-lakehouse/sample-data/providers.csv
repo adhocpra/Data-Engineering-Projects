@@ -1,0 +1,124 @@
+provider_id,provider_name,specialty,facility_type,state,npi_synthetic,is_active,effective_date
+PRV-00001,"Jordan Nguyen, MD",Neurology,Clinic,TX,9249827706,true,2024-12-12
+PRV-00002,"Jordan Kim, MD",Cardiology,Hospital,OK,9334760738,true,2024-09-15
+PRV-00003,"Alex Garcia, MD",Psychiatry,Telehealth,TX,9582334538,true,2024-01-04
+PRV-00004,"Taylor Kim, MD",Oncology,Outpatient Center,TX,9331191390,true,2024-02-22
+PRV-00005,"Jordan Kim, MD",Endocrinology,Outpatient Center,MO,9469319644,true,2024-01-23
+PRV-00006,"Avery Smith, MD",Orthopedics,Hospital,NM,9414797776,true,2024-10-22
+PRV-00007,"Morgan Smith, MD",Cardiology,Clinic,MO,9410727955,true,2024-04-29
+PRV-00008,"Jordan Kim, MD",Neurology,Telehealth,AR,9995619255,true,2024-03-24
+PRV-00009,"Riley Brown, MD",Internal Medicine,Outpatient Center,AR,9833953718,true,2024-11-07
+PRV-00010,"Taylor Garcia, MD",Family Medicine,Telehealth,CO,9389854268,true,2024-12-16
+PRV-00011,"Riley Nguyen, MD",Internal Medicine,Hospital,MO,9438715135,false,2024-05-17
+PRV-00012,"Jordan Garcia, MD",Radiology,Outpatient Center,TX,9803771909,false,2024-07-21
+PRV-00013,"Avery Patel, MD",Neurology,Clinic,TX,9899925830,true,2024-10-26
+PRV-00014,"Jamie Kim, MD",Oncology,Clinic,TX,9647099690,false,2024-02-16
+PRV-00015,"Alex Smith, MD",Family Medicine,Clinic,MO,9830661141,false,2024-11-01
+PRV-00016,"Jordan Kim, MD",Orthopedics,Telehealth,NM,9369953851,true,2024-12-14
+PRV-00017,"Jordan Johnson, MD",Oncology,Hospital,KS,9566825638,true,2024-08-20
+PRV-00018,"Alex Johnson, MD",Psychiatry,Clinic,NM,9214257751,true,2024-11-23
+PRV-00019,"Morgan Patel, MD",Oncology,Clinic,NM,9936043811,true,2024-11-02
+PRV-00020,"Riley Ali, MD",Cardiology,Hospital,KS,9992994062,true,2024-05-02
+PRV-00021,"Alex Garcia, MD",Radiology,Hospital,OK,9885879795,false,2024-02-05
+PRV-00022,"Taylor Patel, MD",Pediatrics,Clinic,KS,9666585408,false,2024-04-18
+PRV-00023,"Morgan Johnson, MD",Orthopedics,Outpatient Center,CO,9655742829,false,2024-03-02
+PRV-00024,"Morgan Garcia, MD",Endocrinology,Outpatient Center,OK,9731691672,true,2024-10-28
+PRV-00025,"Morgan Nguyen, MD",Endocrinology,Hospital,TX,9172370545,true,2024-06-18
+PRV-00026,"Jordan Garcia, MD",Neurology,Telehealth,TX,9678998028,true,2024-10-19
+PRV-00027,"Avery Garcia, MD",Pediatrics,Telehealth,TX,9201281557,true,2024-12-03
+PRV-00028,"Jamie Brown, MD",Orthopedics,Telehealth,CO,9882839238,true,2024-12-10
+PRV-00029,"Jordan Nguyen, MD",Orthopedics,Outpatient Center,MO,9217326729,true,2024-04-08
+PRV-00030,"Morgan Ali, MD",Family Medicine,Telehealth,TX,9399085574,false,2024-05-07
+PRV-00031,"Jordan Ali, MD",Psychiatry,Hospital,OK,9800235246,true,2024-02-17
+PRV-00032,"Morgan Patel, MD",Orthopedics,Telehealth,CO,9329509408,false,2024-01-31
+PRV-00033,"Taylor Kim, MD",Cardiology,Telehealth,KS,9941889393,false,2024-05-26
+PRV-00034,"Jamie Ali, MD",Family Medicine,Clinic,KS,9333754555,true,2024-10-23
+PRV-00035,"Alex Brown, MD",Cardiology,Hospital,NM,9611947770,true,2024-01-30
+PRV-00036,"Jordan Patel, MD",Endocrinology,Hospital,AR,9352548261,false,2024-03-02
+PRV-00037,"Morgan Nguyen, MD",Radiology,Hospital,CO,9805849060,true,2024-05-13
+PRV-00038,"Morgan Brown, MD",Internal Medicine,Outpatient Center,CO,9240529481,true,2024-08-22
+PRV-00039,"Riley Smith, MD",Cardiology,Telehealth,NM,9704509817,true,2024-02-07
+PRV-00040,"Morgan Johnson, MD",Family Medicine,Outpatient Center,OK,9362298393,true,2024-05-25
+PRV-00041,"Taylor Ali, MD",Psychiatry,Outpatient Center,NM,9966616964,true,2024-12-07
+PRV-00042,"Casey Smith, MD",Family Medicine,Outpatient Center,OK,9214929002,true,2024-05-19
+PRV-00043,"Casey Garcia, MD",Oncology,Clinic,AR,9781007818,true,2024-09-15
+PRV-00044,"Avery Johnson, MD",Cardiology,Hospital,AR,9554811020,true,2024-01-23
+PRV-00045,"Alex Brown, MD",Family Medicine,Outpatient Center,TX,9895890631,false,2024-10-09
+PRV-00046,"Jamie Nguyen, MD",Endocrinology,Hospital,AR,9260045822,true,2024-07-08
+PRV-00047,"Taylor Kim, MD",Family Medicine,Hospital,KS,9491541578,true,2024-07-02
+PRV-00048,"Morgan Garcia, MD",Endocrinology,Outpatient Center,MO,9701170349,false,2024-11-13
+PRV-00049,"Taylor Garcia, MD",Family Medicine,Clinic,CO,9126614158,true,2024-06-19
+PRV-00050,"Jamie Garcia, MD",Neurology,Clinic,MO,9852991721,true,2024-07-14
+PRV-00051,"Alex Ali, MD",Internal Medicine,Clinic,MO,9594246837,true,2024-06-05
+PRV-00052,"Morgan Garcia, MD",Cardiology,Clinic,CO,9452468587,true,2024-02-05
+PRV-00053,"Casey Brown, MD",Psychiatry,Telehealth,AR,9675757257,true,2024-01-15
+PRV-00054,"Jordan Johnson, MD",Family Medicine,Outpatient Center,OK,9216396351,false,2024-06-25
+PRV-00055,"Riley Kim, MD",Radiology,Hospital,CO,9719106699,true,2024-05-10
+PRV-00056,"Alex Kim, MD",Cardiology,Clinic,KS,9563102056,true,2024-12-06
+PRV-00057,"Riley Brown, MD",Endocrinology,Outpatient Center,NM,9432091877,false,2024-06-16
+PRV-00058,"Jamie Johnson, MD",Psychiatry,Clinic,TX,9551450815,false,2024-12-12
+PRV-00059,"Taylor Johnson, MD",Orthopedics,Hospital,KS,9408071259,true,2024-08-08
+PRV-00060,"Riley Ali, MD",Pediatrics,Telehealth,AR,9329460134,false,2024-03-27
+PRV-00061,"Jordan Johnson, MD",Psychiatry,Outpatient Center,OK,9978775497,true,2024-12-10
+PRV-00062,"Casey Garcia, MD",Internal Medicine,Clinic,OK,9149621604,true,2024-08-31
+PRV-00063,"Jordan Ali, MD",Orthopedics,Clinic,AR,9847704681,false,2024-09-10
+PRV-00064,"Jamie Garcia, MD",Family Medicine,Hospital,MO,9926830795,true,2024-08-05
+PRV-00065,"Morgan Patel, MD",Psychiatry,Telehealth,OK,9698509918,true,2024-03-03
+PRV-00066,"Avery Patel, MD",Pediatrics,Outpatient Center,MO,9575209597,false,2024-10-07
+PRV-00067,"Avery Patel, MD",Pediatrics,Telehealth,KS,9907214179,true,2024-11-22
+PRV-00068,"Casey Ali, MD",Internal Medicine,Outpatient Center,CO,9183197117,true,2024-04-30
+PRV-00069,"Casey Brown, MD",Oncology,Hospital,TX,9261953189,true,2024-07-15
+PRV-00070,"Taylor Garcia, MD",Endocrinology,Telehealth,CO,9455281184,false,2024-07-31
+PRV-00071,"Alex Garcia, MD",Orthopedics,Telehealth,MO,9727150493,true,2024-10-21
+PRV-00072,"Jamie Ali, MD",Cardiology,Outpatient Center,KS,9909037759,false,2024-08-02
+PRV-00073,"Morgan Ali, MD",Internal Medicine,Outpatient Center,CO,9621454127,true,2024-07-18
+PRV-00074,"Riley Kim, MD",Family Medicine,Telehealth,TX,9768143326,true,2024-07-20
+PRV-00075,"Alex Smith, MD",Orthopedics,Clinic,MO,9595744935,true,2024-01-26
+PRV-00076,"Casey Kim, MD",Oncology,Clinic,CO,9450948014,true,2024-07-13
+PRV-00077,"Casey Kim, MD",Neurology,Hospital,CO,9120812641,true,2024-06-28
+PRV-00078,"Morgan Smith, MD",Cardiology,Hospital,TX,9314061901,true,2024-11-14
+PRV-00079,"Taylor Garcia, MD",Family Medicine,Telehealth,AR,9222824732,true,2024-08-26
+PRV-00080,"Casey Brown, MD",Family Medicine,Hospital,MO,9979717936,true,2024-06-08
+PRV-00081,"Jordan Nguyen, MD",Neurology,Telehealth,CO,9867741192,true,2024-02-08
+PRV-00082,"Morgan Smith, MD",Neurology,Hospital,MO,9707665448,true,2024-06-26
+PRV-00083,"Jamie Brown, MD",Endocrinology,Outpatient Center,OK,9551034639,false,2024-02-24
+PRV-00084,"Jamie Brown, MD",Pediatrics,Clinic,CO,9289125618,true,2024-11-11
+PRV-00085,"Avery Ali, MD",Orthopedics,Outpatient Center,KS,9363598427,true,2024-05-22
+PRV-00086,"Avery Garcia, MD",Pediatrics,Telehealth,KS,9130816384,false,2024-06-15
+PRV-00087,"Taylor Ali, MD",Internal Medicine,Outpatient Center,MO,9377403790,true,2024-05-23
+PRV-00088,"Casey Nguyen, MD",Psychiatry,Clinic,OK,9359154084,false,2024-09-07
+PRV-00089,"Morgan Ali, MD",Pediatrics,Telehealth,MO,9118514813,true,2024-05-30
+PRV-00090,"Morgan Kim, MD",Internal Medicine,Outpatient Center,AR,9724440558,true,2024-08-30
+PRV-00091,"Riley Kim, MD",Psychiatry,Outpatient Center,KS,9854684750,false,2024-05-18
+PRV-00092,"Casey Johnson, MD",Internal Medicine,Hospital,AR,9306785808,true,2024-03-02
+PRV-00093,"Taylor Garcia, MD",Internal Medicine,Telehealth,KS,9878017216,true,2024-02-21
+PRV-00094,"Morgan Johnson, MD",Internal Medicine,Outpatient Center,TX,9424557359,true,2024-12-28
+PRV-00095,"Taylor Johnson, MD",Cardiology,Hospital,NM,9413679331,true,2024-11-22
+PRV-00096,"Avery Smith, MD",Cardiology,Outpatient Center,CO,9614015466,false,2024-06-23
+PRV-00097,"Taylor Nguyen, MD",Neurology,Telehealth,OK,9982739959,true,2024-07-24
+PRV-00098,"Avery Smith, MD",Radiology,Hospital,TX,9260199682,true,2024-02-13
+PRV-00099,"Morgan Smith, MD",Psychiatry,Telehealth,NM,9740086326,true,2024-09-24
+PRV-00100,"Jamie Ali, MD",Pediatrics,Outpatient Center,MO,9731924051,false,2024-06-05
+PRV-00101,"Alex Smith, MD",Internal Medicine,Clinic,KS,9809129316,true,2024-03-21
+PRV-00102,"Morgan Patel, MD",Psychiatry,Hospital,TX,9102873038,false,2024-08-18
+PRV-00103,"Avery Johnson, MD",Cardiology,Clinic,KS,9859088046,true,2024-12-25
+PRV-00104,"Avery Smith, MD",Internal Medicine,Outpatient Center,MO,9949595796,true,2024-08-05
+PRV-00105,"Jordan Garcia, MD",Family Medicine,Outpatient Center,MO,9252725050,true,2024-01-31
+PRV-00106,"Taylor Johnson, MD",Radiology,Outpatient Center,CO,9233523720,false,2024-12-18
+PRV-00107,"Casey Kim, MD",Neurology,Telehealth,CO,9186373782,true,2024-08-09
+PRV-00108,"Riley Johnson, MD",Cardiology,Hospital,TX,9824022357,true,2024-12-10
+PRV-00109,"Casey Nguyen, MD",Family Medicine,Telehealth,NM,9799552991,false,2024-05-22
+PRV-00110,"Taylor Kim, MD",Pediatrics,Hospital,CO,9473620340,false,2024-06-19
+PRV-00111,"Riley Smith, MD",Family Medicine,Outpatient Center,CO,9844826434,false,2024-05-27
+PRV-00112,"Jamie Nguyen, MD",Pediatrics,Hospital,KS,9371011200,true,2024-02-29
+PRV-00113,"Jamie Nguyen, MD",Psychiatry,Telehealth,CO,9158201193,true,2024-09-22
+PRV-00114,"Riley Ali, MD",Pediatrics,Hospital,TX,9386749454,true,2024-05-27
+PRV-00115,"Avery Ali, MD",Endocrinology,Hospital,AR,9753770973,true,2024-12-29
+PRV-00116,"Taylor Johnson, MD",Psychiatry,Hospital,NM,9538076670,true,2024-04-25
+PRV-00117,"Jordan Ali, MD",Endocrinology,Clinic,CO,9869446962,true,2024-09-17
+PRV-00118,"Casey Kim, MD",Pediatrics,Telehealth,TX,9590470737,true,2024-07-15
+PRV-00119,"Morgan Patel, MD",Endocrinology,Outpatient Center,MO,9948262678,false,2024-06-23
+PRV-00120,"Casey Nguyen, MD",Neurology,Outpatient Center,MO,9730219579,false,2024-03-17
+PRV-00001,"Jordan Nguyen, MD",Neurology,Clinic,TX,9249827706,true,2025-06-15
+PRV-00002,"Jordan Kim, MD",Cardiology,Hospital,OK,9334760738,true,2025-06-15
+PRV-00003,"Alex Garcia, MD",Psychiatry,Telehealth,TX,9582334538,true,2025-06-15

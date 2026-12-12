@@ -1,0 +1,6 @@
+{"event_id": "evt-001", "user_id": "user-101", "event_type": "purchase", "event_ts": "2026-12-01T10:15:00Z", "amount_cents": 4999, "source_system": "web-store"}
+{"event_id": "evt-002", "user_id": "user-102", "event_type": "click", "event_ts": "2026-12-01T10:16:30Z", "amount_cents": 0, "source_system": "web-store"}
+{"event_id": "evt-003", "user_id": "user-101", "event_type": "view", "event_ts": "2026-12-01T10:17:05Z", "amount_cents": 0, "source_system": "mobile-app"}
+{"event_id": "evt-001", "user_id": "user-101", "event_type": "purchase", "event_ts": "2026-12-01T10:15:00Z", "amount_cents": 4999, "source_system": "web-store"}
+{"event_id": "evt-004", "user_id": "", "event_type": "purchase", "event_ts": "2026-12-01T11:00:00Z", "amount_cents": 1200, "source_system": "web-store"}
+{"event_id": "evt-005", "user_id": "user-103", "event_type": "signup", "event_ts": "2026-12-02T09:00:00Z", "amount_cents": 0, "source_system": "mobile-app"}
