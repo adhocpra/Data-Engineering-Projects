@@ -89,6 +89,19 @@ python3 src/fallback_demo.py
 python3 -m unittest discover -s tests -v
 ```
 
+**Real-broker path (no Docker, no Spark — the verified run below):**
+
+```bash
+# any Kafka-API broker on 127.0.0.1:9092; the verified run used a
+# single-node Redpanda binary. Create the topics, then:
+pip install kafka-python-ng   # kafka-python 2.0.2 is broken on Python 3.12
+python3 src/kafka_consumer.py --bootstrap 127.0.0.1:9092 \
+    --max-messages 1250 --out-dir outputs/kafka-run   # terminal 1
+python3 src/produce_events.py --bootstrap 127.0.0.1:9092 --rate 500
+python3 src/produce_events.py --bootstrap 127.0.0.1:9092 --rate 500 \
+    --batch-id-start 7   # replay: silver must not move
+```
+
 **Full Kafka + Spark path:**
 
 ```bash
@@ -100,7 +113,43 @@ python3 src/produce_events.py --bootstrap localhost:9092  # terminal 2
 python3 src/gold_aggregation.py --lakehouse ./lakehouse   # after events land
 ```
 
-## Verified outputs
+## Verified run — real broker (2026-12-12)
+
+Producer → broker → consumer, run end to end on 2026-12-12 against a real
+Kafka-API broker: **Redpanda v26.2.2**, single node (1 shard, 512M), topics
+`claim-status-events-raw` (3 partitions) and `claim-status-events-dlq`
+(1 partition), Python producer/consumer (`kafka-python-ng` 2.2.3). The
+consumer (`src/kafka_consumer.py`) runs the same validation / dedup /
+watermark / DLQ / gold rules as the Spark job via the shared
+`StreamProcessor`; micro-batch boundaries are carried in message headers so
+the watermark snapshots at batch boundaries across partitions. The stream
+was produced **twice** (same seed 42, second pass as batches 7–12) against
+the running consumer — the replay is the idempotence proof.
+
+| Check | Result |
+|---|---|
+| Produced / consumed | 625 + 625 replay = 1,250 (partitions: 428 / 422 / 400; topic high-watermarks match) |
+| First pass (625) | 582 silver + 18 DLQ + 25 duplicates — identical to the fallback run |
+| Silver after replay | **582 rows, 582 unique `event_id`s — unchanged by the replay** |
+| Duplicates removed (total) | 632 (86 caught by the stateful dedup window, 546 by the idempotent merge target) |
+| Dead letter | 36 rows (6 each of `INVALID_JSON`, `MISSING_EVENT_ID`, `MISSING_CLAIM_ID`, `INVALID_EVENT_TIMESTAMP`, `NEGATIVE_AMOUNT`, `UNKNOWN_EVENT_TYPE`), republished to the DLQ topic with `reason_code` headers (DLQ topic high-watermark: 36) |
+| Late beyond watermark | 20 flagged in silver, excluded from gold |
+| Schema mix in silver | 295 v1 + 287 v2 |
+| Gold | 13 hourly rows, 562 events counted |
+| Reconciliation | 582 silver + 36 DLQ + 632 duplicates = 1,250 consumed ✓ |
+| Final watermark | `2026-12-11T10:19:52Z` |
+
+Outputs from this run are committed under `outputs/kafka-run/`
+(`metrics.json`, `silver.jsonl`, `dlq.jsonl`, `gold_hourly.jsonl`).
+
+**Honest scope:** the broker, producer, consumer group, partitioning,
+headers, and DLQ topic in this run are real. The consumer is Python, not
+Spark: `src/streaming_job.py` (Spark Structured Streaming → Delta) is still
+code-complete and syntax-verified only, because the run environment had no
+Docker/Java headroom for Spark. The counts above prove the streaming
+*logic* and the Kafka transport; they do not claim a Spark execution.
+
+## Verified outputs — fallback demo
 
 The numbers below are from an actual local run of the fallback demo
 (2026-12-11, seed 42 — deterministic, so anyone can reproduce them). The
@@ -146,15 +195,16 @@ Full outputs from the verified run are committed under
 - **Verified by running here:** the event generator, the shared validation
   contract, the fallback stream processor (dedup, watermark flagging, DLQ
   routing, schema evolution, gold aggregation), the producer's file mode,
-  and 13 unit tests. All Python files pass `py_compile`.
-- **Not run here:** Kafka and Spark. The build environment for this
-  project had no Docker and no Java/Spark runtime, so
-  `docker-compose.yml`, `src/streaming_job.py`, and
+  13 unit tests, and — since 2026-12-12 — the full producer → Redpanda
+  broker → consumer path including a same-seed replay (see "Verified run —
+  real broker" above).
+- **Not run here:** Spark. The run environment had no Docker and no
+  Java/Spark headroom, so `docker-compose.yml`, `src/streaming_job.py`, and
   `src/gold_aggregation.py` are code-complete and syntax-verified but their
   end-to-end run happens on a machine with Docker Desktop, following
-  RUNBOOK.md. The expected outputs in the RUNBOOK are the fallback numbers
-  above — the Spark job implements the same rules, so the counts should
-  match; any difference is a bug to chase, not a rounding choice.
+  RUNBOOK.md. The expected outputs in the RUNBOOK are the numbers above —
+  the Spark job implements the same rules, so the counts should match; any
+  difference is a bug to chase, not a rounding choice.
 
 ## Project layout
 
@@ -164,12 +214,14 @@ requirements.txt            pyspark, delta-spark, kafka-python
 scripts/create_topics.sh    raw (3 partitions) + DLQ (1 partition) topics
 src/event_schema.py         the shared contract: fields, reason codes, validation
 src/event_generator.py      deterministic synthetic stream with planted anomalies
-src/produce_events.py       Kafka producer (acks=all, idempotent, keyed by claim_id)
+src/produce_events.py       Kafka producer (acks=all, keyed by claim_id, batch headers)
+src/kafka_consumer.py       Kafka consumer: bronze/DLQ/silver/gold + DLQ topic, reconciled
 src/streaming_job.py        Structured Streaming: Kafka -> bronze / DLQ / silver Delta
 src/gold_aggregation.py     hourly gold aggregation (batch or streaming mode)
 src/fallback_demo.py        pure-Python replay of the same logic (no Docker/Spark)
 tests/test_streaming_logic.py
 outputs/fallback/           committed outputs from the verified fallback run
+outputs/kafka-run/          committed outputs from the verified real-broker run
 RUNBOOK.md                  exact run + verification steps
 INTERVIEW-PREP.md           streaming Q&A grounded in this project
 RESUME-EVIDENCE.md          honest, project-scoped resume language

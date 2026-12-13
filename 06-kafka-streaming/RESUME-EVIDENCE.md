@@ -5,16 +5,14 @@ Rule (same as every project): a skill appears on the resume only because
 real work evidences it, and the wording never implies production
 streaming experience that doesn't exist.
 
-## Skills line additions (once Path B has been run end to end)
+## Skills line additions
 
-Add to Skills, in this form:
+The real-broker run (RUNBOOK Path C, 2026-12-12, Redpanda v26.2.2) is
+complete, so Kafka is evidenced project-based. The Spark Structured
+Streaming job is still code-complete only (no Docker/Java run yet), so
+keep it qualified until Path B runs end to end:
 
-> Kafka, Spark Structured Streaming (project-based)
-
-Until the Docker/Spark run (RUNBOOK Path B) is complete, use the more
-conservative form or hold the skill for tailored resumes only:
-
-> Spark Structured Streaming, Kafka (project-based; production: batch PySpark/Delta)
+> Kafka (project-based), Spark Structured Streaming (project-based; production: batch PySpark/Delta)
 
 ## Project bullets (pick 2–3 per tailored resume)
 
@@ -50,8 +48,8 @@ Shorter variant (one line, for space-tight resumes):
 
 | Form question | Answer | Basis |
 |---|---|---|
-| Years of Kafka experience | Under 1 year (project-based) | This project: producer (acks=all, idempotent, keyed partitioning), KRaft broker, topic design, DLQ topic |
-| Years of Spark Structured Streaming | Under 1 year (project-based) | This project; production PySpark batch is 3+ years and is the adjacent strength |
+| Years of Kafka experience | Under 1 year (project-based) | This project: producer (acks=all, keyed partitioning, batch headers), real broker run (Redpanda v26.2.2, 2026-12-12: 1,250 messages incl. replay, silver unchanged at 582), topic design, DLQ topic |
+| Years of Spark Structured Streaming | Under 1 year (project-based) | This project (job code-complete, not yet run — no Docker/Java); production PySpark batch is 3+ years and is the adjacent strength |
 | Real-time / streaming pipelines | Project-based | This project end to end; production pipelines to date are batch (Databricks, Airflow, dbt) |
 | Delta Lake | 3+ years (production) | Capital One / Kaiser Permanente batch medallion work — unchanged by this project |
 | Event-driven architecture | Project-based, adjacent production batch | Claim-event modeling, per-claim keyed ordering, DLQ/replay design |
@@ -65,7 +63,7 @@ carry the detail.
 
 - Production streaming operations (on-call, SLA-backed real-time systems)
 - Schema registry administration (designed-for, named as next step — not built)
-- Kafka cluster administration at scale (single-broker KRaft local setup)
+- Kafka cluster administration at scale (single-node local broker setup)
 - Flink, Kinesis, or other streaming engines (concepts transfer; tools don't)
 
 ## Interview one-liner

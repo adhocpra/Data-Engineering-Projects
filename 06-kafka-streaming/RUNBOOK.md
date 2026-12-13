@@ -7,8 +7,11 @@ with your own eyes. Two paths:
 - **Path A (5 minutes, no installs beyond Python 3):** the pure-Python
   fallback. Verifies all the transformation logic.
 - **Path B (30–45 minutes first time):** real Kafka in Docker + Spark
-  Structured Streaming + Delta Lake. This is the run that makes the
-  project fully truthful on a resume.
+  Structured Streaming + Delta Lake.
+- **Path C (10 minutes, no Docker/Java):** real Kafka-API broker binary
+  (verified with single-node Redpanda v26.2.2) + the Python consumer.
+  This is the run recorded in the README's "Verified run — real broker"
+  section (2026-12-12).
 
 Do Path A first either way — it produces the expected numbers Path B must
 match.
@@ -91,6 +94,46 @@ late=sum(r['is_late_beyond_watermark'] for r in rows)
 print('silver:', len(rows), 'late-flagged:', late, 'gold counted:', sum(g['event_count'] for g in gold))
 "   # expect: silver 582, late 20, gold 562
 ```
+
+---
+
+## Path C — real broker binary + Python consumer (verified 2026-12-12)
+
+No Docker, no Java. Any Kafka-API broker works; the recorded run used a
+single-node Redpanda v26.2.2 binary (1 shard, 512M):
+
+```bash
+rpk redpanda start --check=false --smp 1 --memory 512M \
+  --reserve-memory 0M --overprovisioned \
+  --kafka-addr PLAINTEXT://127.0.0.1:9092 \
+  --advertise-kafka-addr PLAINTEXT://127.0.0.1:9092 \
+  --rpc-addr 127.0.0.1:33145 --advertise-rpc-addr 127.0.0.1:33145
+rpk topic create claim-status-events-raw -p 3 -r 1 --brokers 127.0.0.1:9092
+rpk topic create claim-status-events-dlq -p 1 -r 1 --brokers 127.0.0.1:9092
+
+pip install kafka-python-ng   # kafka-python 2.0.2 is broken on Python 3.12
+
+# terminal 1 — consumer (stops after 1,250 messages = two passes)
+python3 src/kafka_consumer.py --bootstrap 127.0.0.1:9092 \
+  --max-messages 1250 --out-dir outputs/kafka-run
+
+# terminal 2 — produce, then replay the same seed against the live consumer
+python3 src/produce_events.py --bootstrap 127.0.0.1:9092 --rate 500
+python3 src/produce_events.py --bootstrap 127.0.0.1:9092 --rate 500 \
+  --batch-id-start 7
+```
+
+Expected consumer summary (exact, seed 42): consumed 1,250
+(partitions 428/422/400), silver 582 (582 unique event_ids — the replay
+adds none), duplicates removed 632 (86 stateful + 546 merge), DLQ 36
+(6 per reason code) republished to the DLQ topic, late beyond watermark
+20, schema v1/v2 = 295/287, gold 13 rows / 562 events, reconciliation
+582 + 36 + 632 = 1,250. First-pass numbers match Path A exactly.
+Verify topic state with `rpk topic describe <topic> -p` (raw
+high-watermarks 428/422/400, DLQ 36).
+
+Scope note: broker/producer/consumer/DLQ topic are real; the consumer is
+Python implementing the same rules as the Spark job, not Spark itself.
 
 ---
 

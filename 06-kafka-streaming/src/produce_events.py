@@ -11,11 +11,12 @@ File:             write the same payloads to a JSONL file instead (no Kafka
     python3 src/produce_events.py --file outputs/events.jsonl
 
 Producer settings that matter (and why):
-* ``acks=all`` + ``enable.idempotence=True`` — the producer retries safely
-  without creating duplicates *at the broker*; downstream duplicates in this
-  project are planted deliberately to prove consumer-side dedup, because in
-  real systems duplicates also arrive from upstream replays and reprocessing,
-  not just producer retries.
+* ``acks=all`` — a send is only acknowledged once the broker has it.
+  (kafka-python has no idempotent-producer support, so a producer retry can
+  in principle duplicate at the broker; that is fine here — downstream
+  duplicates are planted deliberately to prove consumer-side dedup, because
+  in real systems duplicates also arrive from upstream replays and
+  reprocessing, not just producer retries.)
 * key = ``claim_id`` — all events for one claim land on one partition, so
   per-claim ordering is preserved while different claims parallelize.
 * small linger + batching — throughput without hurting demo latency.
@@ -48,13 +49,13 @@ def key_for(payload: str) -> bytes:
     return b"unkeyed-malformed"
 
 
-def produce_to_kafka(bootstrap: str, topic: str, batches, rate_per_sec: float) -> int:
+def produce_to_kafka(bootstrap: str, topic: str, batches, rate_per_sec: float,
+                     batch_id_start: int = 1) -> int:
     from kafka import KafkaProducer  # imported lazily: file mode needs no client
 
     producer = KafkaProducer(
         bootstrap_servers=bootstrap,
         acks="all",
-        enable_idempotence=True,
         retries=5,
         linger_ms=50,
         batch_size=16384,
@@ -62,9 +63,19 @@ def produce_to_kafka(bootstrap: str, topic: str, batches, rate_per_sec: float) -
     sent = 0
     delay = 1.0 / rate_per_sec if rate_per_sec > 0 else 0.0
     try:
-        for batch_id, payloads in enumerate(batches, start=1):
+        for batch_id, payloads in enumerate(batches, start=batch_id_start):
             for payload in payloads:
-                producer.send(topic, key=key_for(payload), value=payload.encode("utf-8"))
+                # batch headers let the consumer reconstruct micro-batch
+                # boundaries (watermark snapshots) across partitions
+                producer.send(
+                    topic,
+                    key=key_for(payload),
+                    value=payload.encode("utf-8"),
+                    headers=[
+                        ("batch_id", str(batch_id).encode("utf-8")),
+                        ("batch_size", str(len(payloads)).encode("utf-8")),
+                    ],
+                )
                 sent += 1
                 if delay:
                     time.sleep(delay)
@@ -95,6 +106,9 @@ def main() -> int:
     parser.add_argument("--events-per-batch", type=int, default=100)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--rate", type=float, default=20.0, help="messages/sec (Kafka mode)")
+    parser.add_argument("--batch-id-start", type=int, default=1,
+                        help="first batch_id header value (use 7 when replaying "
+                             "the same seed against a running consumer)")
     parser.add_argument("--file", default=None, help="write JSONL to this path instead of Kafka")
     args = parser.parse_args()
 
@@ -105,7 +119,8 @@ def main() -> int:
     if args.file:
         produce_to_file(args.file, batches)
     else:
-        produce_to_kafka(args.bootstrap, args.topic, batches, args.rate)
+        produce_to_kafka(args.bootstrap, args.topic, batches, args.rate,
+                         batch_id_start=args.batch_id_start)
     return 0
 
 

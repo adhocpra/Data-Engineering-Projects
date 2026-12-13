@@ -1,0 +1,13 @@
+{"event_count": 1, "event_hour": "2026-12-11T08:00:00Z", "event_type": "CLAIM_PAID", "total_amount_usd": 515.84}
+{"event_count": 4, "event_hour": "2026-12-11T08:00:00Z", "event_type": "CLAIM_PENDED", "total_amount_usd": 13988.41}
+{"event_count": 2, "event_hour": "2026-12-11T08:00:00Z", "event_type": "CLAIM_SUBMITTED", "total_amount_usd": 5320.28}
+{"event_count": 81, "event_hour": "2026-12-11T09:00:00Z", "event_type": "CLAIM_ADJUDICATED", "total_amount_usd": 209693.3}
+{"event_count": 49, "event_hour": "2026-12-11T09:00:00Z", "event_type": "CLAIM_DENIED", "total_amount_usd": 123434.95}
+{"event_count": 72, "event_hour": "2026-12-11T09:00:00Z", "event_type": "CLAIM_PAID", "total_amount_usd": 165238.53}
+{"event_count": 58, "event_hour": "2026-12-11T09:00:00Z", "event_type": "CLAIM_PENDED", "total_amount_usd": 154856.54}
+{"event_count": 121, "event_hour": "2026-12-11T09:00:00Z", "event_type": "CLAIM_SUBMITTED", "total_amount_usd": 302549.15}
+{"event_count": 43, "event_hour": "2026-12-11T10:00:00Z", "event_type": "CLAIM_ADJUDICATED", "total_amount_usd": 96446.35}
+{"event_count": 12, "event_hour": "2026-12-11T10:00:00Z", "event_type": "CLAIM_DENIED", "total_amount_usd": 38213.04}
+{"event_count": 34, "event_hour": "2026-12-11T10:00:00Z", "event_type": "CLAIM_PAID", "total_amount_usd": 76811.39}
+{"event_count": 28, "event_hour": "2026-12-11T10:00:00Z", "event_type": "CLAIM_PENDED", "total_amount_usd": 66070.98}
+{"event_count": 57, "event_hour": "2026-12-11T10:00:00Z", "event_type": "CLAIM_SUBMITTED", "total_amount_usd": 144560.96}
