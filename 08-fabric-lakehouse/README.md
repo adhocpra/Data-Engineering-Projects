@@ -1,11 +1,24 @@
 # Healthcare Medallion Lakehouse on Microsoft Fabric
 
 **Author:** Pravat Adhikari · GitHub: [adhocpra](https://github.com/adhocpra)
-**Status:** Code-complete; runbook-verified. Built to run end-to-end on a Microsoft Fabric free trial — live-run screenshots and metrics are captured by following `RUNBOOK.md`. No production Fabric claim is made; production experience behind this design is Azure Data Factory + Synapse (Kaiser Permanente) and Databricks (Capital One).
+**Status:** Verified local run (2026-12-12) — a **local Delta Lake emulation of the Fabric design — Fabric trial run pending account**. The medallion logic was executed end to end locally on real Delta Lake tables (`LOCAL-RUN-RESULTS.md`); **Microsoft Fabric itself was not executed**, because the Fabric free trial requires a Microsoft work/school account sign-in. The live Fabric run is the next step (`RUNBOOK.md`). No production Fabric claim is made; production experience behind this design is Azure Data Factory + Synapse (Kaiser Permanente) and Databricks (Capital One).
 
 A medallion (bronze → silver → gold) lakehouse for synthetic healthcare claims data, ported from my production ADF/Synapse/Databricks patterns to Microsoft Fabric: OneLake storage, PySpark notebooks, Data Factory orchestration, a SQL analytics endpoint, and a Power BI **Direct Lake** semantic model.
 
 > All data is synthetic. No real PHI anywhere in this project.
+
+## Verified local run (2026-12-12)
+
+`local-run/run_local_delta_emulation.py` executes the notebook logic locally — generator (seed 42) → bronze Delta append with ingest metadata → silver typed/dedup/DQ gates with quarantine → gold star schema + monthly aggregates — on real Delta Lake tables, with the Spark SQL / T-SQL DQ assertions translated to DuckDB. Full evidence: [`LOCAL-RUN-RESULTS.md`](LOCAL-RUN-RESULTS.md) and `local-run/evidence.json`.
+
+- Bronze: providers 123 · encounters 8,040 · claims 7,962
+- Silver: providers 120 · encounters 7,920 · claims 7,949
+- Quarantine: 11 claims (invalid claim_status 5, negative paid_amount 3, paid_amount exceeds billed_amount 3) + 80 encounters (provider_id missing or not in silver_providers) — nothing silently dropped
+- Gold: dim_provider 120 · dim_date 365 · fact_claims 7,949 · agg_provider_monthly 1,590 · agg_diagnosis_monthly 140; total billed 74,100,496.11, total paid 39,748,965.09, denial rate 11.93%
+- DQ checks: 11/11 PASS (0 violations on every assertion)
+- Delta time travel verified: `bronze_claims` version 0 = 3,981 rows (first appended chunk), latest = 7,962 rows
+
+**Fabric-blocked next step:** start the Fabric free trial with a Microsoft work/school account, then follow `RUNBOOK.md` (workspace + lakehouse → upload CSVs → import notebooks → Data Factory pipeline → SQL endpoint checks → Direct Lake model → screenshots). Until that run happens, OneLake, Fabric Spark, Data Factory in Fabric, the SQL analytics endpoint, and Direct Lake are designed and runbook-verified only — not executed.
 
 ## Architecture
 
@@ -29,7 +42,7 @@ flowchart LR
 
 ## What this demonstrates
 
-- **Medallion engineering on Fabric:** bronze landing in `Files/` + append-only Delta tables; silver with type enforcement, business-key dedup, referential checks, and a **quarantine table with named failure reasons** (nothing silently dropped); gold as a report-ready star schema plus monthly aggregates.
+- **Medallion engineering designed for Fabric, verified locally on Delta Lake:** bronze landing in `Files/` + append-only Delta tables; silver with type enforcement, business-key dedup, referential checks, and a **quarantine table with named failure reasons** (nothing silently dropped); gold as a report-ready star schema plus monthly aggregates.
 - **Shift-left data quality:** validation gates run in silver, upstream of gold and Power BI — invalid records never reach a report. The generator injects duplicates, invalid statuses, negative/over-billed payments, and orphan providers on purpose so the gates have real failures to catch.
 - **Fabric-native orchestration:** a Data Factory pipeline (`Copy → NB_01 → NB_02 → NB_03 → DQ check`) with Succeeded dependencies, mirroring production ADF patterns.
 - **OneLake shortcuts:** ADLS Gen2 virtualized into the lakehouse with zero copy (guide in `docs/onelake-shortcut-guide.md`), contrasted with Copy-to-bronze for governed, replayable landing.
@@ -45,6 +58,8 @@ pipeline/         fabric_data_factory_pipeline.json + PIPELINE-RECREATION-GUIDE.
 sql/              dq_checks_spark_sql.sql · dq_checks_tsql_sql_endpoint.sql
 powerbi/          dax_measures.dax
 docs/             power-bi-semantic-model.md · onelake-shortcut-guide.md · synapse-adf-to-fabric-mapping.md
+local-run/        run_local_delta_emulation.py + evidence.json  (verified local Delta Lake emulation)
+LOCAL-RUN-RESULTS.md  counts, quarantine reasons, gold aggregates, DQ + Delta history from the local run
 RUNBOOK.md        exact Fabric-trial steps, expected outputs, screenshot checklist
 INTERVIEW-PREP.md Fabric Q&A grounded in this project + production ADF/Synapse/Databricks
 RESUME-EVIDENCE.md truthful bullets + honest experience bands
@@ -52,7 +67,17 @@ RESUME-EVIDENCE.md truthful bullets + honest experience bands
 
 ## Run it
 
-Follow `RUNBOOK.md`: start a Fabric trial → create workspace + lakehouse → generate/upload CSVs → import notebooks → build the pipeline → run → build the Direct Lake model → capture screenshots. Expected outputs are listed per step (row counts will match the generator seed; quarantine counts > 0 by design).
+**Locally (verified, no Fabric account needed):**
+
+```bash
+python -m venv .venv
+.venv/bin/pip install deltalake pyarrow pandas duckdb
+.venv/bin/python local-run/run_local_delta_emulation.py
+```
+
+This regenerates the seeded data, rebuilds every Delta table under `local-run/output/` (git-ignored), reruns the DQ assertions, and rewrites `LOCAL-RUN-RESULTS.md` + `local-run/evidence.json`.
+
+**On Fabric (pending work/school account):** follow `RUNBOOK.md`: start a Fabric trial → create workspace + lakehouse → generate/upload CSVs → import notebooks → build the pipeline → run → build the Direct Lake model → capture screenshots. Expected outputs are listed per step and should match the local counts above (same generator seed; quarantine counts > 0 by design).
 
 ## Synapse / ADF → Fabric mapping (interview bridge)
 
@@ -78,4 +103,4 @@ Full table: `docs/synapse-adf-to-fabric-mapping.md`.
 
 ## Honest scope
 
-This is a portfolio project built to close a Fabric skills gap from an adjacent production base (ADF/Synapse/Databricks). It demonstrates Fabric mechanics end to end on synthetic data at trial scale. It does not claim production Fabric operations, HIPAA workloads on Fabric, or enterprise capacity management.
+This is a portfolio project built to close a Fabric skills gap from an adjacent production base (ADF/Synapse/Databricks). The medallion design is verified end to end locally on Delta Lake with synthetic data; the Fabric-native surfaces (OneLake, Fabric Spark, Data Factory, SQL endpoint, Direct Lake) are designed and runbook-verified, pending a work/school account to run the Fabric trial. It does not claim production Fabric operations, HIPAA workloads on Fabric, or enterprise capacity management.

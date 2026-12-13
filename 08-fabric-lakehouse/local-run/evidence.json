@@ -1,0 +1,352 @@
+{
+  "label": "local Delta Lake emulation of the Fabric design \u2014 Fabric trial run pending account",
+  "run_date": "2026-12-12",
+  "fabric_executed": false,
+  "fabric_blocker": "Microsoft Fabric free trial requires a Microsoft work/school account sign-in; no such sign-in was available to this run, and no account was created. Live Fabric run pending account (see RUNBOOK.md).",
+  "generator": "data-generator/generate_synthetic_healthcare.py, seed 42, defaults (120 providers / 8000 encounters)",
+  "counts": {
+    "bronze_providers": 123,
+    "bronze_encounters": 8040,
+    "bronze_claims": 7962,
+    "silver_providers": 120,
+    "silver_encounters": 7920,
+    "silver_quarantine_encounters": 80,
+    "silver_claims": 7949,
+    "silver_quarantine_claims": 11,
+    "gold_dim_provider": 120,
+    "gold_dim_date": 365,
+    "gold_fact_claims": 7949,
+    "gold_agg_provider_monthly": 1590,
+    "gold_agg_diagnosis_monthly": 140
+  },
+  "quarantine_by_reason": {
+    "encounters": {
+      "provider_id missing or not in silver_providers": 80
+    },
+    "claims": {
+      "invalid claim_status": 5,
+      "negative paid_amount": 3,
+      "paid_amount exceeds billed_amount": 3
+    }
+  },
+  "gold_aggregates": {
+    "fact_claim_count": 7949,
+    "total_billed": 74100496.11,
+    "total_paid": 39748965.09,
+    "denied_count": 948,
+    "paid_count": 5449,
+    "overall_denial_rate_pct": 11.93,
+    "paid_to_billed_ratio": 0.5364,
+    "monthly": [
+      {
+        "year_month": "2025-01",
+        "claim_count": 252,
+        "total_billed": 2358153.15,
+        "total_paid": 1301868.41,
+        "denied_count": 31,
+        "denial_rate_pct": 12.3
+      },
+      {
+        "year_month": "2025-02",
+        "claim_count": 554,
+        "total_billed": 5305051.54,
+        "total_paid": 2733035.94,
+        "denied_count": 75,
+        "denial_rate_pct": 13.54
+      },
+      {
+        "year_month": "2025-03",
+        "claim_count": 682,
+        "total_billed": 6504268.1,
+        "total_paid": 3583428.63,
+        "denied_count": 79,
+        "denial_rate_pct": 11.58
+      },
+      {
+        "year_month": "2025-04",
+        "claim_count": 682,
+        "total_billed": 6362084.9,
+        "total_paid": 3393581.18,
+        "denied_count": 85,
+        "denial_rate_pct": 12.46
+      },
+      {
+        "year_month": "2025-05",
+        "claim_count": 663,
+        "total_billed": 6046156.47,
+        "total_paid": 3268024.92,
+        "denied_count": 70,
+        "denial_rate_pct": 10.56
+      },
+      {
+        "year_month": "2025-06",
+        "claim_count": 661,
+        "total_billed": 6141785.86,
+        "total_paid": 3435611.24,
+        "denied_count": 73,
+        "denial_rate_pct": 11.04
+      },
+      {
+        "year_month": "2025-07",
+        "claim_count": 659,
+        "total_billed": 6175779.34,
+        "total_paid": 3249620.25,
+        "denied_count": 83,
+        "denial_rate_pct": 12.59
+      },
+      {
+        "year_month": "2025-08",
+        "claim_count": 647,
+        "total_billed": 6086229.78,
+        "total_paid": 3294209.47,
+        "denied_count": 67,
+        "denial_rate_pct": 10.36
+      },
+      {
+        "year_month": "2025-09",
+        "claim_count": 673,
+        "total_billed": 6415247.12,
+        "total_paid": 3322159.2,
+        "denied_count": 96,
+        "denial_rate_pct": 14.26
+      },
+      {
+        "year_month": "2025-10",
+        "claim_count": 641,
+        "total_billed": 5872483.69,
+        "total_paid": 3173573.14,
+        "denied_count": 65,
+        "denial_rate_pct": 10.14
+      },
+      {
+        "year_month": "2025-11",
+        "claim_count": 605,
+        "total_billed": 5552220.63,
+        "total_paid": 2948840.74,
+        "denied_count": 71,
+        "denial_rate_pct": 11.74
+      },
+      {
+        "year_month": "2025-12",
+        "claim_count": 672,
+        "total_billed": 6251939.43,
+        "total_paid": 3367570.16,
+        "denied_count": 80,
+        "denial_rate_pct": 11.9
+      },
+      {
+        "year_month": "2026-01",
+        "claim_count": 496,
+        "total_billed": 4501018.04,
+        "total_paid": 2398967.2,
+        "denied_count": 63,
+        "denial_rate_pct": 12.7
+      },
+      {
+        "year_month": "2026-02",
+        "claim_count": 62,
+        "total_billed": 528078.06,
+        "total_paid": 278474.61,
+        "denied_count": 10,
+        "denial_rate_pct": 16.13
+      }
+    ],
+    "agg_provider_monthly_rows": 1590,
+    "agg_diagnosis_monthly_rows": 140
+  },
+  "dq_checks_duckdb_translation": [
+    {
+      "check": "invalid claim_status in silver_claims (Spark SQL #3 / T-SQL #2)",
+      "value": 0,
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check": "negative or over-billed paid_amount in silver_claims (Spark #4 / T-SQL #3)",
+      "value": 0,
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check": "duplicate claim_id keys in silver_claims (Spark #5 / T-SQL #4)",
+      "value": 0,
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check": "duplicate encounter_id keys in silver_encounters",
+      "value": 0,
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check": "duplicate provider_id keys in silver_providers",
+      "value": 0,
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check": "orphan providers in silver_claims (Spark #6)",
+      "value": 0,
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check": "orphan providers in gold_fact_claims (T-SQL #5)",
+      "value": 0,
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check": "silver_claims vs gold_fact_claims row diff (Spark #7 / T-SQL #6)",
+      "value": 0,
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check": "gold_agg_provider_monthly claim_count reconciles to fact (diff)",
+      "value": 0,
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check": "gold_agg_diagnosis_monthly claim_count reconciles to fact (diff)",
+      "value": 0,
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check": "quarantine_claims non-empty, failures caught by design (Spark #2)",
+      "value": 11,
+      "expected": ">0",
+      "passed": true
+    }
+  ],
+  "dq_all_passed": true,
+  "delta_history": {
+    "bronze_claims": {
+      "latest_version": 1,
+      "versions": [
+        0,
+        1
+      ],
+      "operations": [
+        "WRITE",
+        "WRITE"
+      ],
+      "time_travel": {
+        "version_0_rows": 3981,
+        "latest_rows": 7962,
+        "verified": true
+      }
+    },
+    "bronze_encounters": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    },
+    "bronze_providers": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    },
+    "gold_agg_diagnosis_monthly": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    },
+    "gold_agg_provider_monthly": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    },
+    "gold_dim_date": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    },
+    "gold_dim_provider": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    },
+    "gold_fact_claims": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    },
+    "silver_claims": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    },
+    "silver_encounters": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    },
+    "silver_providers": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    },
+    "silver_quarantine_claims": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    },
+    "silver_quarantine_encounters": {
+      "latest_version": 0,
+      "versions": [
+        0
+      ],
+      "operations": [
+        "WRITE"
+      ]
+    }
+  }
+}
