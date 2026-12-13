@@ -7,3 +7,4 @@ profiles.yml
 *.json
 __pycache__/
 .venv/
+local_emulation/output/

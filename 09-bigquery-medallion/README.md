@@ -4,7 +4,7 @@
 
 A medallion (raw → staging → marts) warehouse on **Google BigQuery**, modeled with **dbt-bigquery**, over a fully synthetic healthcare claims dataset (claims, encounters, providers — no real patient data). Built to demonstrate production-style BigQuery engineering: partitioned and clustered tables, incremental models, snapshot-based slowly-changing dimensions, dbt tests as data-quality gates, and cost guardrails for on-demand pricing.
 
-> **Status: code-complete; runbook-verified.** The generator, dbt project, load scripts, and SQL in this repo are complete and validated locally (Python compiles; dbt YAML parses). The end-to-end run executes on a GCP free-tier sandbox by following [RUNBOOK.md](RUNBOOK.md) — no live-run metrics are claimed here until that run is done and its outputs are pasted back in.
+> **Status: verified local run (DuckDB emulation, 2026-12-12); BigQuery cloud run pending sandbox sign-in.** The full medallion logic — generator, raw load, staging dedup/typing, star-schema marts, DQ gates + quarantine, incremental MERGE, Type-2 snapshot — has been executed end to end locally in DuckDB as an emulation of the BigQuery design (see [Verified local run](#verified-local-run-duckdb-emulation--not-a-bigquery-run) and [`local_emulation/RESULTS.md`](local_emulation/RESULTS.md)). **BigQuery itself has not been run yet**: the cloud run needs the account owner's Google sign-in to create the GCP sandbox project, which is the one blocked step. Exact next step: sign in at [console.cloud.google.com](https://console.cloud.google.com), create the project, then follow [RUNBOOK.md](RUNBOOK.md) §1–§7 (`gcloud auth login`, generate data, `scripts/01` + `scripts/02`, `dbt build`). No BigQuery live-run metrics are claimed until that run is done and its outputs are pasted back in.
 
 ## Architecture
 
@@ -79,6 +79,9 @@ bigquery-medallion-project/
 ├── RESUME-EVIDENCE.md         # truthful, project-scoped resume language
 ├── generator/
 │   └── generate_data.py       # synthetic claims/encounters/providers
+├── local_emulation/
+│   ├── run_local_duckdb.py    # DuckDB emulation of the BigQuery design
+│   └── RESULTS.md             # verified local-run evidence (not BigQuery)
 ├── scripts/
 │   ├── 01_create_datasets.sh  # bq mk: raw / staging / marts / snapshots
 │   └── 02_load_raw.sh         # bq load: CSV + JSONL into raw
@@ -148,11 +151,30 @@ My production experience is on Amazon Redshift and Databricks (Delta Lake) with 
 - **Keys:** natural keys retained alongside `FARM_FINGERPRINT` surrogate keys on the fact.
 - **Measures:** billed, paid, write-off, paid ratio, days-to-submit, denial flag.
 
+## Verified local run (DuckDB emulation — not a BigQuery run)
+
+Run 2026-12-12 with `local_emulation/run_local_duckdb.py` (DuckDB, generator seed 42). This is a **local DuckDB emulation of the BigQuery design — BigQuery cloud run pending sandbox sign-in**. Each dbt-bigquery model was translated to DuckDB SQL (translation table in the script header); `require_partition_filter` has no DuckDB equivalent and was not emulated. Full evidence: [`local_emulation/RESULTS.md`](local_emulation/RESULTS.md).
+
+| Check | Result |
+|---|---|
+| Raw load | 200 providers · 5,000 encounters · 8,177 claims (incl. planted duplicates + 5 DQ violations) |
+| Staging dedup | 172 re-delivered claim rows removed → 8,005 claims; 100 messy payer rows normalised to 8 distinct payers |
+| Marts | `fct_claims` 8,005 · `fct_encounters_daily` 2,739 · `dim_provider` 200 · `dim_payer` 8 · `dim_date` 731 |
+| DQ gates | 0 failures on duplicates, orphans, future/submitted-before-service dates, null keys, dimension relationships, accepted values; **exactly 5 paid > billed** (the planted violations) → copied to `dq_quarantine` |
+| Reconciliation | Billed $20,244,378.89 and paid $11,332,612.40 tie exactly across staging, `fct_claims`, and the daily rollup |
+| Partition/cluster analogue | Parquet export partitioned by service month (24 partitions), sorted by provider/payer within partition; read-back 8,005 rows, single month (2025-12) 333 rows |
+| Incremental MERGE (45-day window) | Batch of 65 (50 new + 10 in-window updates + 5 out-of-window updates): 8,005 → 8,055 rows, paid $11,332,612.40 → $11,374,641.19; out-of-window updates skipped as designed; re-running the same MERGE was a no-op (idempotent) |
+| Type-2 snapshot | Provider P00001 specialty change closed the old row and opened a new current row: `dim_provider` 200 → 201 rows, 200 current |
+
+What this proves: the pipeline logic executes and ties out. What it does not prove: anything about BigQuery itself (`bq load`, dbt-bigquery adapter, partition pruning, bytes billed, scheduled queries). That requires the sandbox run.
+
+**BigQuery-blocked note — exact next step for the account owner:** the cloud run is blocked only on Google sign-in (no credentials were available to the local run, and no account creation was attempted). To unblock: (1) sign in at [console.cloud.google.com](https://console.cloud.google.com) and create a project (e.g. `pravat-bq-medallion`), enabling the BigQuery API — RUNBOOK §1; (2) locally run `gcloud auth login` + `gcloud auth application-default login` — §3; (3) `python3 generator/generate_data.py`, `bash scripts/01_create_datasets.sh`, `bash scripts/02_load_raw.sh data` — §4–§5; (4) configure dbt from `dbt/profiles.yml.example` and run `dbt build` — §6–§7. Expected cloud results should match the local numbers above (8,177 raw claims, 5 failing paid>billed rows); then paste the real BigQuery outputs here and update the status line.
+
 ## Honest scope
 
 - All data is synthetic and generated locally; nothing here touches real healthcare data.
 - BigQuery/GCP depth in this repo is project-based. My production warehouse experience is Redshift and Databricks with dbt (Capital One) and healthcare data engineering at Kaiser Permanente — the mapping table above is how those skills transfer, and [RESUME-EVIDENCE.md](RESUME-EVIDENCE.md) keeps the language precise.
-- No performance or cost numbers are claimed until the RUNBOOK has been executed on a live sandbox and its outputs recorded.
+- No BigQuery performance or cost numbers are claimed until the RUNBOOK has been executed on a live sandbox and its outputs recorded. The only run numbers in this repo are the DuckDB emulation results above, labelled as such.
 
 ## License
 

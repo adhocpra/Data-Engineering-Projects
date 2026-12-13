@@ -4,6 +4,8 @@
 
 **Timing rule:** use the "once run" wording only after the RUNBOOK has been executed on a live GCP sandbox. Until then, use the "built" wording (code-complete; runbook-verified). Do not add run metrics (rows processed, bytes scanned, test pass counts) that were not actually observed.
 
+**Interim state (2026-12-12):** the medallion logic has been executed end to end as a **local DuckDB emulation** (`local_emulation/RESULTS.md`: 8,177 raw claims → 8,005 after dedup, 5 planted DQ violations quarantined, incremental MERGE + Type-2 snapshot verified). That is *not* a BigQuery run — the cloud run is blocked on the account owner's Google sandbox sign-in. Truthful interim skills line: **"BigQuery (project-based design: partitioned/clustered star schema, incremental MERGE, dbt tests — logic verified in a local DuckDB emulation; GCP sandbox run pending)"**. Recommendation: hold any bare "BigQuery" skills-list claim until the sandbox run lands; with the qualifier above (and the project entry visible), the design claim is defensible today.
+
 ---
 
 ## Project entry (resume Projects section — only if a Projects section is used)
