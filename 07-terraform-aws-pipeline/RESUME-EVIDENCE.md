@@ -8,7 +8,7 @@ Truthful, project-scoped wording for resumes, profiles, and application forms. E
 
 Use one or two; keep the word "project" or equivalent so the scope is honest.
 
-- Built a Terraform AWS data-pipeline project (S3 data-lake zones, Glue PySpark ETL, Redshift Serverless) across four reusable modules with least-privilege IAM, provider pinning, and remote-state-ready configuration; validated with `terraform fmt`/`validate` and documented end to end.
+- Built a Terraform AWS data-pipeline project (S3 data-lake zones, Glue PySpark ETL, Redshift Serverless) across four reusable modules with least-privilege IAM, provider pinning, and remote-state-ready configuration; ran the full init/fmt/validate/plan/apply/destroy cycle against local moto AWS emulation (29 resources applied and destroyed; Redshift Serverless plan-only, unsupported by moto) — project-based, not production AWS.
 - Provisioned an AWS analytics stack as code in Terraform — versioned/encrypted S3 buckets with lifecycle rules, a Glue job writing partitioned Parquet, and Redshift Serverless at minimum base capacity — with cost guardrails and a full runbook for apply/destroy.
 
 Shorter variant (skills-forward):
@@ -39,11 +39,11 @@ If a form forces a single number for Terraform, use **0–1 years** / "less than
 
 ## Evidence links to attach
 
-- GitHub repo: `adhocpra` — this project (README carries architecture, IaC practices, and real `fmt`/`validate` output).
+- GitHub repo: `adhocpra` — this project (README "Verified run" carries architecture, IaC practices, and the real Dec 12, 2026 moto-emulation init/fmt/validate/plan/apply/destroy evidence).
 - After the first AWS run: add the captured `plan` summary, `terraform output`, Glue run evidence, and destroy confirmation per RUNBOOK.md §12.
 
 ## What NOT to claim
 
 - No production Terraform ownership, no team IaC platform work, no multi-account landing-zone experience.
-- No `terraform plan`/`apply` results until the runbook has actually been executed against an AWS account — validation evidence today is `init`/`fmt`/`validate` only, and the README says so.
+- No production AWS `apply` claim: the Dec 12, 2026 run was against local moto emulation only (29 resources applied/verified/destroyed; Redshift Serverless namespace + workgroup plan-only because moto returns HTTP 500 for that API). Real-AWS execution remains runbook-only and must be described that way.
 - The Redshift/Glue/S3 services here are the same services used in production, but this stack itself is a personal project — keep the two claims separate.

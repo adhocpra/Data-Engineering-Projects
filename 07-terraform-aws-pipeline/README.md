@@ -99,36 +99,95 @@ terraform destroy
 
 ---
 
-## Validation evidence
+## Verified run (Dec 12, 2026 — local moto emulation, NOT AWS production)
 
-Run locally with Terraform v1.9.8 and AWS provider v5.100.0 (resolved from the `~> 5.0` constraint and recorded in `.terraform.lock.hcl`):
+This stack was executed end to end on **Dec 12, 2026** against **moto 5.2.7**
+(a local AWS API emulator running on `127.0.0.1:5000`) — **not** against a
+real AWS account. No AWS credentials, account, or spend were involved, and
+nothing here is a production deployment claim. Toolchain: **Terraform
+v1.17.3** (official HashiCorp release, checksum-verified), AWS provider
+**v5.100.0** (resolved from the `~> 5.0` constraint, recorded in
+`.terraform.lock.hcl`), Python 3.12, boto3 1.44.23 for verification.
+
+The provider was pointed at moto through a local override file
+(`moto_local_override.tf`, git-ignored via `*_override.tf`) with dummy
+`test` credentials and per-service `endpoints`. A clearly labeled copy is
+committed as [`local-moto-override.tf.example`](local-moto-override.tf.example)
+— local-test example only, never production configuration. A dummy
+Redshift password was supplied via `TF_VAR_redshift_admin_password` for the
+local run only.
 
 ```text
-$ terraform fmt -recursive
-main.tf
-modules/redshift/main.tf
-
 $ terraform fmt -check -recursive
 (no output — all files formatted; exit code 0)
 
 $ terraform init -backend=false
-Initializing modules...
-- glue in modules/glue
-- iam in modules/iam
-- redshift in modules/redshift
-- s3 in modules/s3
-Initializing provider plugins...
-- Finding hashicorp/aws versions matching "~> 5.0"...
 - Installing hashicorp/aws v5.100.0...
 - Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
-
 Terraform has been successfully initialized!
 
 $ terraform validate
 Success! The configuration is valid.
+
+$ terraform plan                      # defaults, schedule off
+Plan: 26 to add, 0 to change, 0 to destroy.
+
+$ terraform plan -var enable_schedule=true
+Plan: 31 to add, 0 to change, 0 to destroy.
 ```
 
-`terraform plan` and `apply` require AWS credentials and are documented in the runbook rather than reproduced here — no plan output is claimed without an account behind it.
+### What actually applied vs. plan-only
+
+moto 5.2.7 does not implement Redshift Serverless (its API returns HTTP 500),
+so the namespace/workgroup are **plan-only** evidence. Everything else was
+really applied to the emulator with the EventBridge schedule enabled:
+
+```text
+$ terraform apply -var enable_schedule=true \
+    -target=module.s3 -target=module.iam -target=module.glue
+Apply complete! Resources: 29 added, 0 changed, 0 destroyed.
+
+$ terraform plan -var enable_schedule=true   # immediately after apply
+  # module.redshift.aws_redshiftserverless_namespace.this will be created
+  # module.redshift.aws_redshiftserverless_workgroup.this will be created
+Plan: 2 to add, 2 to change, 0 to destroy.
+```
+
+(The 2 in-place changes are moto fidelity quirks — a Glue job ARN without an
+account ID and `tags_all` drift — not configuration changes. The `-target`
+flags exist solely to exclude the two Redshift Serverless resources moto
+cannot create; a real AWS run would apply the full 31 with no targets.)
+
+Applied and verified via boto3 against moto:
+
+- **S3 (15 resources):** `aws-data-pipeline-dev-{raw,curated,scripts}` —
+  versioning `Enabled`, SSE `AES256`, all four public-access-block flags on,
+  lifecycle rules `raw-aging` / `curated-aging` / `scripts-cleanup` present.
+- **IAM (6 resources):** Glue + Redshift roles, their scoped policies, and
+  both attachments.
+- **Glue (3 resources):** script object `glue/transform_events.py` in the
+  scripts bucket, job `aws-data-pipeline-dev-transform-events`
+  (Glue 4.0, G.1X × 2), CloudWatch log group
+  `/aws-glue/jobs/aws-data-pipeline-dev-transform-events`.
+- **EventBridge schedule (5 resources, `enable_schedule=true`):** scheduler
+  role/policy/attachment, rule `aws-data-pipeline-dev-glue-schedule`
+  (`rate(1 day)`), and its Glue target.
+- **Plan-only (2 resources):** Redshift Serverless namespace + workgroup —
+  present in every plan above, never applied, because moto returns HTTP 500
+  for that API. They remain untested against real AWS.
+
+Teardown was verified the same way:
+
+```text
+$ terraform destroy -var enable_schedule=true
+Destroy complete! Resources: 29 destroyed.
+```
+
+After destroy, boto3 confirmed zero buckets, zero IAM roles/policies, no
+Glue job (`EntityNotFoundException`), no log groups, and no EventBridge
+rules, and `terraform state list` was empty. Applying this stack to a real
+AWS account is documented in [`RUNBOOK.md`](RUNBOOK.md) and has **not** been
+done yet.
 
 ---
 
@@ -141,6 +200,7 @@ Success! The configuration is valid.
 ├── outputs.tf                 # bucket names, job name, Redshift endpoint, role ARNs
 ├── versions.tf                # version pins + commented S3 remote-state backend
 ├── terraform.tfvars.example   # copy to terraform.tfvars (git-ignored)
+├── local-moto-override.tf.example  # local moto emulation override (example only)
 ├── glue-script/
 │   └── transform_events.py    # PySpark: raw JSON -> quality gates -> Parquet
 ├── sample-data/

@@ -1,0 +1,29 @@
+# LOCAL TEST ONLY -- moto AWS emulation example. NOT production configuration.
+#
+# To reproduce the local verified run in README.md ("Verified run"):
+#   1. Start moto:  moto_server -H 127.0.0.1 -p 5000
+#   2. Copy this file to moto_local_override.tf (git-ignored via *_override.tf)
+#   3. terraform init -backend=false && terraform plan && terraform apply
+#   4. terraform destroy, then delete moto_local_override.tf
+#
+# The dummy "test" credentials below only work against a local moto server.
+# Never use this override against a real AWS account.
+provider "aws" {
+  access_key                  = "test"
+  secret_key                  = "test"
+  skip_credentials_validation = true
+  skip_metadata_api_check     = true
+  skip_requesting_account_id  = true
+  s3_use_path_style           = true
+
+  endpoints {
+    s3                 = "http://127.0.0.1:5000"
+    iam                = "http://127.0.0.1:5000"
+    sts                = "http://127.0.0.1:5000"
+    ec2                = "http://127.0.0.1:5000"
+    logs               = "http://127.0.0.1:5000"
+    events             = "http://127.0.0.1:5000"
+    glue               = "http://127.0.0.1:5000"
+    redshiftserverless = "http://127.0.0.1:5000"
+  }
+}
